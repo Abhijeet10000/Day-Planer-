@@ -1,0 +1,65 @@
+DAYFLOW SOURCE CODE GUIDE
+========================
+
+MAIN FILE: index.html
+---------------------
+The website is intentionally kept in one main HTML file so it is easy to open and edit.
+The file has three main code layers:
+
+1. HTML — WHAT APPEARS ON THE PAGE
+   Search for comments such as:
+   - APP SHELL / SIDEBAR: navigation, brand, and planner summary.
+   - MAIN WORKSPACE / TOP BAR: global search, quick capture, theme control, and date.
+   - TODAY VIEW: daily tasks, priorities, schedule preview, habits, and reflection.
+   - TASK MANAGER: all tasks, filters, deadlines, dependencies, and time tracking.
+   - MONTH CALENDAR: monthly calendar and drag-and-drop date changes.
+   - PROJECTS: project cards and their linked-task progress.
+   - FOCUS: countdown timer, break timer, stopwatch, and session history.
+   - GOALS: target progress and milestone checklist.
+   - LEARNING TRACKER: skills and study-session logs.
+   - CAREER TRACKER: job applications and follow-up dates.
+   - SETTINGS: notification permission, backup, import, calendar export, and install.
+   - QUICK-ADD MENU / TASK MODAL / TOAST: reusable popups and status messages.
+
+2. CSS — HOW THE WEBSITE LOOKS AND MOVES
+   - 01 THEME TOKENS: shared colors, shadows, and component sizing.
+   - 02 BASE RESET AND PAGE LAYOUT: fonts, sizing, sidebar, and workspace layout.
+   - 03 TOP BAR: search, theme toggle, avatar, and date controls.
+   - 04 DASHBOARD: daily cards, task rows, schedule, and habits.
+   - 05 SECONDARY VIEWS: view transitions, forms, notes, menus, and dialogs.
+   - 06 MICRO-ANIMATIONS: heart, hold-to-confirm, magnetic control, and card tilt.
+   - 07 RESPONSIVE LAYOUT: laptop, tablet, mobile, and reduced-motion rules.
+   - 08 NIGHT MODE: dark-mode color variables and component overrides.
+   - 09 EXPANDED WORKSPACES: calendar, focus timer, trackers, and settings layout.
+
+3. JAVASCRIPT — HOW THE WEBSITE WORKS
+   - DOM HELPERS / STORAGE KEYS: element selection and local browser storage.
+   - DEFAULT HABITS / STARTER TASKS: example tasks and daily habits for a new browser.
+   - DATE AND DATA HELPERS: date formatting, escaping, and save operations.
+   - THEME CONTROLLER: day/night switching and persisted preference.
+   - RENDERING FUNCTIONS: draw each page from saved planner data.
+   - NAVIGATION: switch workspace pages and move the animated tab indicator.
+   - TASK ACTIONS: add, edit, complete, delete, repeat, and link tasks.
+   - EXTENDED DATA MODELS: projects, goals, skills, learning logs, applications,
+     focus sessions, and reminders.
+   - TASK MANAGER / CALENDAR: filters, dependencies, drag-drop scheduling.
+   - FOCUS TIMER / TIME TRACKING: count down, record sessions, and track task time.
+   - LOCAL SMART PLANNER: rank tasks using deadlines, priority, and planned time.
+   - REMINDERS: check due alerts while the page is running.
+   - DATA EXPORT: JSON backup, CSV task report, and ICS calendar file.
+   - VOICE CAPTURE: browser speech recognition, when supported.
+   - EVENT HANDLERS: forms, buttons, status changes, keyboard shortcuts, and PWA install.
+
+SUPPORT FILES
+-------------
+- app.webmanifest: how the browser identifies Dayflow as an installable app.
+- sw.js: caches the app shell so an installed app can reopen offline.
+- dayflow-icon.svg / dayflow-icon-192.png / dayflow-icon-512.png: brand icons.
+- README.txt: how to start the website and the feature/integration notes.
+- Start-Dayflow.bat: Windows helper to start the local server and open the planner.
+
+SAFE EDITING TIP
+----------------
+Make a copy of the entire Dayflow folder before changing code. After editing index.html,
+refresh the browser. When testing offline/PWA changes, close and reopen the local server
+and refresh the page so the service worker can install the updated app shell.
